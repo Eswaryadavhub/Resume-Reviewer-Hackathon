@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Reviewer - AI-Powered Resume Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🚀 Resume Reviewer</h1>
+                <p class="tagline">AI-Powered Resume Analysis & Optimization</p>
+                <p class="subtitle">Built with Google AI Studio & Cloud Run Concept</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="upload-section" id="uploadSection">
+                <div class="section-header">
+                    <h2>Upload Your Resume</h2>
+                    <p>Get instant AI-powered feedback on your resume</p>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx,.txt" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">📄</div>
+                        <h3>Drag & Drop Your Resume</h3>
+                        <p>or click to browse files</p>
+                        <div class="supported-formats">
+                            <span>PDF</span>
+                            <span>DOC</span>
+                            <span>DOCX</span>
+                            <span>TXT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-options">
+                    <h4>AI Analysis Options</h4>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="checkbox" checked id="structureCheck">
+                            <span class="checkmark"></span>
+                            <span class="option-content">
+                                <strong>Structure Analysis</strong>
+                                <small>Review section organization</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" checked id="keywordsCheck">
+                            <span class="checkmark"></span>
+                            <span class="option-content">
+                                <strong>Keyword Optimization</strong>
+                                <small>ATS-friendly keywords</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="checkbox" checked id="formattingCheck">
+                            <span class="checkmark"></span>
+                            <span class="option-content">
+                                <strong>Formatting Review</strong>
+                                <small>Design & readability</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="analyzeBtn" class="analyze-btn" disabled>
+                    <span class="btn-text">Analyze Resume</span>
+                    <span class="btn-loading" style="display: none;">
+                        <div class="spinner"></div>
+                        AI is analyzing...
+                    </span>
+                </button>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>AI Analysis Results</h2>
+                    <p>Powered by Google AI Studio Concept</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="score-card">
+                        <div class="score-circle">
+                            <div class="score-value" id="scoreValue">0</div>
+                            <div class="score-label">Overall Score</div>
+                        </div>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item">
+                                <span>Structure</span>
+                                <span id="structureScore">-</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Keywords</span>
+                                <span id="keywordsScore">-</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Formatting</span>
+                                <span id="formattingScore">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-categories">
+                        <div class="category-card" id="structureCategory">
+                            <div class="category-header">
+                                <h3>📋 Structure & Organization</h3>
+                                <div class="category-score">
+                                    <span id="structureScoreValue">0</span>/100
+                                </div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-score="0"></div>
+                                </div>
+                            </div>
+                            <div class="tips-section">
+                                <h4>AI Recommendations</h4>
+                                <ul class="tips-list" id="structureTips"></ul>
+                            </div>
+                        </div>
+
+                        <div class="category-card" id="keywordsCategory">
+                            <div class="category-header">
+                                <h3>🔑 Keywords & ATS Optimization</h3>
+                                <div class="category-score">
+                                    <span id="keywordsScoreValue">0</span>/100
+                                </div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-score="0"></div>
+                                </div>
+                            </div>
+                            <div class="tips-section">
+                                <h4>AI Recommendations</h4>
+                                <ul class="tips-list" id="keywordsTips"></ul>
+                            </div>
+                        </div>
+
+                        <div class="category-card" id="formattingCategory">
+                            <div class="category-header">
+                                <h3>🎨 Formatting & Design</h3>
+                                <div class="category-score">
+                                    <span id="formattingScoreValue">0</span>/100
+                                </div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" data-score="0"></div>
+                                </div>
+                            </div>
+                            <div class="tips-section">
+                                <h4>AI Recommendations</h4>
+                                <ul class="tips-list" id="formattingTips"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="newAnalysisBtn" class="secondary-btn">
+                        🆕 Analyze Another Resume
+                    </button>
+                    <button id="exportTipsBtn" class="primary-btn">
+                        📥 Export Recommendations
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>Built for Google Cloud Run Hackathon 2024 | AI Studio Category</p>
+                <div class="tech-stack">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>AI Studio Concept</span>
+                    <span>Cloud Run Ready</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
